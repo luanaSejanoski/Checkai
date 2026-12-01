@@ -236,4 +236,47 @@ public  class HabitoService
     {
         return _repository.Listar(usuarioId);
     }  
+
+    public int ListarHabitosCriados(int usuarioId)
+    {
+        var habitos = _repository.Listar(usuarioId);      
+        return habitos.Count;
+    }
+
+    public int MetasConcluidas(int usuarioId)
+    {
+        var habitos = _repository.Listar(usuarioId);
+
+        var metasConcluidas = 0;
+
+        foreach(var habito in habitos)
+        {
+            var sequencia = _habitoLogService.CalcularSequencia(habito.Id, usuarioId, false);
+
+            if (sequencia >= habito.MetaDias)
+            {
+                metasConcluidas++;
+            }
+        }
+
+        return metasConcluidas;
+        
+    }
+
+    public EstatisticasPerfilDto buscarEstatisticas(int usuarioId)
+    {
+        var habitosCriados = ListarHabitosCriados(usuarioId);
+        var metasConcluidas = MetasConcluidas(usuarioId);
+        var diasRegistrados = _repositoryLog.ListarMetasConcluidas(usuarioId);
+
+        var estatisticas = new EstatisticasPerfilDto
+        {
+            HabitosCriados = habitosCriados,
+            MetasConcluidas = metasConcluidas,
+            DiasRegistrados = diasRegistrados
+        };
+
+        return estatisticas;
+
+    }
 }

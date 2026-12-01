@@ -140,4 +140,14 @@ public  class HabitosController : ControllerBase
 
         return Ok(habitos);
     }
+
+    [HttpGet("estatisticas")]
+    public IActionResult Estatisticas()
+    {
+        var usuarioId = int.Parse(User.FindFirst("UsuarioId")!.Value);
+
+        var habitos = _habitoService.buscarEstatisticas(usuarioId);
+
+        return Ok(habitos);
+    }
 }

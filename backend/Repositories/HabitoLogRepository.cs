@@ -3,6 +3,7 @@
 using Checkai.Data;
 using Checkai.Models;
 using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 namespace Checkai.Repositories;
 
@@ -64,6 +65,17 @@ public class HabitoLogRepository
 
        return log;
 
+    }
+
+    public int ListarMetasConcluidas(int usuarioId)
+    {
+        var diasRegistrados = _context.HabitoLogs
+        .Where(h => h.Concluido && h.UsuarioId == usuarioId)
+        .Select(h => h.Data.Date)
+        .Distinct()
+        .Count();
+
+        return diasRegistrados;
     }
 }
 
