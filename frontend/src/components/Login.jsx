@@ -1,4 +1,6 @@
-import { useState } from "react"
+import { useState } from "react";
+import { UserRound, Mail, LockKeyhole, Sparkles } from "lucide-react";
+import iconCheckai from "../img/icon_checkai.png";
 
 function Login({onLogin}){
     
@@ -7,31 +9,62 @@ function Login({onLogin}){
     const[nome, setNome] = useState('');
     
     return(
-        <div>
-            <h1>Login</h1>
+       <div className="login-tela">
+
+        <div className="logo-checkai">
+            <img src={iconCheckai} alt="Logo Checkaí" />
+            <h1>Checkaí</h1>
+        </div>
+
+        <div className="login-container">
+
+            <h1 className="titulo-login">
+            <img
+            src={iconCheckai}
+            className="icone-estrela"
+            alt="Ícone Checkaí"
+        />
+                Login
+            </h1>
  
-            <div className= "campo">
-            <input
-             type="text"
-             name="nome" 
-             placeholder="Nome"
-             onChange={(event) => setNome(event.target.value)}/><br /><br />
+           <div className="campo">
 
-            <input
-             type="email"
-             name="email" 
-             placeholder="E-mail"
-             onChange={(event) => setEmail(event.target.value)}/><br /><br />
+    <div className="campo-input">
+        <UserRound />
+        <input
+            type="text"
+            name="nome"
+            placeholder="Nome"
+            onChange={(event) => setNome(event.target.value)}
+        />
+    </div>
 
-            <input
-             type="password"
-             name="senha"
-             placeholder="Senha"
-             onChange={(event) => setSenha(event.target.value)}
-            />
-            </div>
+    <div className="campo-input">
+        <Mail />
+        <input
+            type="email"
+            name="email"
+            placeholder="E-mail"
+            onChange={(event) => setEmail(event.target.value)}
+        />
+    </div>
 
-            <button onClick={async() =>{
+    <div className="campo-input">
+        <LockKeyhole />
+        <input
+            type="password"
+            name="senha"
+            placeholder="Senha"
+            onChange={(event) => setSenha(event.target.value)}
+        />
+    </div>
+
+</div>
+
+            <button 
+            className="botao-login"
+            
+            onClick={async() =>{
 
              const resposta = await fetch("http://localhost:5259/api/Usuario/login", {
              
@@ -60,6 +93,8 @@ function Login({onLogin}){
             Entrar
             </button>
         
+        </div>
+
         </div>
     )
     
