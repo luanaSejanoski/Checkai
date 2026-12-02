@@ -13,12 +13,19 @@ const [pagina, setPagina] = useState("dashboard")
 const [historico, setHistorico] = useState("historico")
 const [perfil, setPerfil] = useState("perfil")
 
+function sair(){
+  if(window.confirm("Deseja realmente sair?")){
+    localStorage.removeItem("token");
+    setLogado(false);
+  }
+}
+
     if(!logado){
       return <Login onLogin={setLogado}/>
 
     }
       return <div className="app">
-  <Sidebar setPagina={setPagina} />
+  <Sidebar setPagina={setPagina} sair={sair} />
 
   <main className="conteudo">
     {pagina === "dashboard" && <Dashboard />}
