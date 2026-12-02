@@ -1,0 +1,275 @@
+
+/* =================================
+   DASHBOARD
+================================= */
+
+.dashboard {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 40px 60px;
+    background-color: #F8F4FC;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+.dashboard-cabecalho {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 25px;
+}
+
+.dashboard-cabecalho h1 {
+    color: var(--roxo-escuro);
+    font-size: 42px;
+    margin: 0 0 8px;
+}
+
+.dashboard-cabecalho p {
+    color: #76569B;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* =================================
+   CARDS DE RESUMO
+================================= */
+
+.dashboard .cards {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1020px;
+    margin: 28px 0 30px;
+}
+
+.dashboard .card {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 180px;
+    padding: 20px 25px;
+    background-color: #F3EAFB;
+    border: 1px solid #E5D3F5;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(61, 0, 102, 0.06);
+}
+
+/* Decoração dos cards */
+
+.dashboard .card::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 65px;
+    right: -12px;
+    bottom: -18px;
+    border-radius: 65% 35% 0 0;
+    background: #DDB5F8;
+}
+
+.dashboard .card:nth-child(3) {
+    background-color: #FFF7D9;
+    border-color: #F5E8B3;
+}
+
+.dashboard .card:nth-child(3)::after {
+    background: #FFE47A;
+}
+
+.dashboard .card:nth-child(3) span {
+    background-color: #FFDA65;
+}
+
+.dashboard .card-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background-color: none;
+    font-size: 30px;
+}
+
+/* Textos dos cards */
+
+.dashboard .card h3 {
+    position: relative;
+    z-index: 1;
+    color: var(--roxo-escuro);
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.dashboard .card strong {
+    position: relative;
+    z-index: 1;
+    color: var(--roxo-escuro);
+    font-size: 38px;
+}
+
+/* =================================
+   TÍTULO DOS HÁBITOS
+================================= */
+
+.dashboard .titulo-habitos {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--roxo-escuro);
+    font-size: 29px;
+    margin: 0 0 22px;
+}
+
+.dashboard .titulo-habitos::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 35px;
+    border-radius: 10px;
+    background-color: #B56AE8;
+}
+
+/* =================================
+   LISTA DE HÁBITOS
+================================= */
+
+.dashboard-lista-habitos {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 1020px;
+}
+
+/* =================================
+   CARTÕES DE HÁBITOS
+================================= */
+
+.dashboard .dashboard-habito-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 70%;
+    min-height: 150px;
+    padding: 20px 25px 20px 30px;
+    margin: 0;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #E9DDF3;
+    border-radius: 17px;
+    box-shadow: 0 5px 15px rgba(61, 0, 102, 0.07);
+}
+
+/* Faixa lateral colorida */
+
+.dashboard .dashboard-habito-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 9px;
+    height: 100%;
+    background-color: #8135CB;
+}
+
+.dashboard .dashboard-habito-card:nth-child(2)::before {
+    background-color: #C17AF0;
+}
+
+.dashboard .dashboard-habito-card:nth-child(3)::before {
+    background-color: #FFD52E;
+}
+
+/* Conteúdo */
+
+.dashboard .dashboard-habito-conteudo {
+    flex: 1;
+    min-width: 0;
+    margin-left: 12px;
+}
+
+.dashboard .dashboard-habito-conteudo h3 {
+    color: var(--roxo-escuro);
+    font-size: 20px;
+    margin: 0 0 7px;
+}
+
+.dashboard .dashboard-habito-conteudo p {
+    color: #72558F;
+    font-size: 15px;
+    margin: 3px 0;
+}
+
+/* Ícone circular do hábito */
+
+.dashboard .habito-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-right: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #F0DDFB;
+    font-size: 28px;
+}
+
+/* Checkbox */
+
+.dashboard .habito-checkbox {
+    width: 30px;
+    height: 30px;
+    margin-left: 20px;
+    flex-shrink: 0;
+    accent-color: #8135CB;
+    cursor: pointer;
+}
+
+.dashboard-habito-conteudo {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 15px;
+}
+
+.dashboard-habito-textos {
+    flex: 1;
+    min-width: 0;
+}
+
+.habito-icone {
+    width: 5px;
+    height: 20px;
+    color: var(--roxo-escuro);
+    flex-shrink: 0;
+}
+
+.habito-icone {
+    background-color: #F0DDFB;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.card-icone svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2;
+    color: var(--roxo-escuro);
+}

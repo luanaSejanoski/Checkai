@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './Login.css';
 import { UserRound, Mail, LockKeyhole, Sparkles } from "lucide-react";
 import iconCheckai from "../img/icon_checkai.png";
 
@@ -86,7 +87,8 @@ function Login({onLogin}){
             console.log(dados);
 
             if(resposta.ok){
-                localStorage.setItem("token", dados.token)
+                localStorage.setItem("token", dados.token);
+                localStorage.setItem("nomeUsuario", nome);
                 onLogin(true)
             }
         }}>

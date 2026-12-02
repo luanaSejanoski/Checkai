@@ -1,6 +1,8 @@
 import CardResumo from './CardResumo'
 import HabitoCard from './HabitoCard'
 import { useEffect, useState } from 'react'
+import './Dashboard.css';
+import { ClipboardList, CircleCheck, Flame } from "lucide-react";
 
 function Dashboard() {
   useEffect(() => {
@@ -95,57 +97,64 @@ function Dashboard() {
     setHabitos(habitos.filter(habito => habito.id !== id));
   }
 
-  return (
-    <main>
-      <h1>Olá! 👋</h1>
-      <p>Aqui está o resumo dos seus hábitos.</p>
+  const nomeUsuario = localStorage.getItem("nomeUsuario");
 
-      <div className="cards">
-        <CardResumo
-          titulo="Hábitos ativos"
-          valor={habitos.length}
-          icone="📝"
-        />
+return (
+    <main className="dashboard">
 
-        <CardResumo
-          titulo="Concluídos hoje"
-          valor= {logs.filter(log => log.concluido).length}
-          icone="✅"
-        />
+        <div className="dashboard-cabecalho">
+            <h1>Olá, {nomeUsuario}👋</h1>
+            <p>Aqui está o resumo dos seus hábitos.</p>
+        </div>
 
-        <CardResumo
-          titulo="Maior Sequência"
-          valor={maiorSequencia}
-          icone="🔥"
-        />
-      </div>
+        <div className="cards">
+            <CardResumo
+                titulo="Hábitos ativos"
+                valor={habitos.length}
+                 icone={<ClipboardList />}
+            />
 
-      <h2>Hábitos de hoje</h2>
+            <CardResumo
+                titulo="Concluídos hoje"
+                valor={logs.filter(log => log.concluido).length}
+                icone={<CircleCheck />} 
+            />
 
-      {habitos.map((habito) => {
-        const concluidoHoje = logs.some(
-          log => log.habitoId == habito.id
-        )
+            <CardResumo
+                titulo="Maior sequência"
+                valor={maiorSequencia}
+                icone={<Flame />}
+            />
+        </div>
 
-        console.log(habito.nome, concluidoHoje)
+        <h2 className="titulo-habitos">Hábitos de hoje</h2>
 
-        return (
-          <HabitoCard
-            key={habito.id}
-            id={habito.id}
-            nome={habito.nome}
-            descricao={habito.descricao}
-            metaDias={habito.metaDias}
-            concluido={concluidoHoje}
-            atualizarLogs={atualizarLogs}
-            buscarMaiorSequencia={buscarMaiorSequencia}
-            removerHabito={removerHabDashboard}
-            modo="dashboard"
-          />
-        )
-      })}
+        <div className="lista-habitos">
+            {habitos.map((habito) => {
+                const concluidoHoje = logs.some(
+                    log => log.habitoId == habito.id
+                );
+
+                return (
+                    <HabitoCard
+                        key={habito.id}
+                        id={habito.id}
+                        nome={habito.nome}
+                        descricao={habito.descricao}
+                        metaDias={habito.metaDias}
+                        concluido={concluidoHoje}
+                        atualizarLogs={atualizarLogs}
+                        buscarMaiorSequencia={buscarMaiorSequencia}
+                        removerHabito={removerHabDashboard}
+                        modo="dashboard"
+                    />
+                );
+            })}
+        </div>
+
     </main>
-  )
+)
+
 }
 
 export default Dashboard
