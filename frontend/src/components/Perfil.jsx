@@ -7,9 +7,15 @@ function Perfil(){
     const [email, setEmail] = useState("");
     const [nomeOriginal, setNomeOriginal] = useState("");
     const [emailOriginal, setEmailOriginal] = useState("");
+    const [estatisticas, setEstatisticas] = useState({
+        habitosCriados: 0,
+        metasConcluidas: 0,
+        diasRegistrados: 0
+    });
 
     useEffect(() =>{
         buscarPerfil();
+        buscarEstatisticas();
     },[])
 
     async function buscarPerfil(){
@@ -60,6 +66,26 @@ function Perfil(){
             setEditando(false);
         }
     }
+
+    async function buscarEstatisticas(){
+        const token = localStorage.getItem("token");
+        
+        const resposta = await fetch("http://localhost:5259/api/Habitos/estatisticas", {
+
+        method: "GET",
+
+        headers:{
+            "Content-Type": "Application/json",
+            "Authorization": `Bearer ${token}`
+        },
+    });
+
+    if(resposta.ok){
+        const dados = await resposta.json();
+        setEstatisticas(dados);
+    }
+    }
+
 
     return(
         <div className="perfil-container">
@@ -124,19 +150,19 @@ function Perfil(){
 
                     <div className="estatistica">
                         <span className="icone-estatistica">✓</span><br /><br />
-                        <strong>0</strong><br />
+                        <strong>{estatisticas.habitosCriados}</strong><br />
                         <p>Hábitos criados</p>
                     </div>
 
                     <div className="estatistica">
                         <span className="icone-estatistica">◎</span><br /><br />
-                        <strong>0</strong><br />
+                        <strong>{estatisticas.metasConcluidas}</strong><br />
                         <p>Metas concluídas</p>
                     </div>
 
                     <div className="estatistica">
                         <span className="icone-estatistica">▣</span><br /><br />
-                        <strong>0</strong><br />
+                        <strong>{estatisticas.diasRegistrados}</strong><br />
                         <p>Dias registrados</p>
                     </div>
                 </div>
