@@ -4,7 +4,7 @@ import './Login.css';
 import { UserRound, Mail, LockKeyhole } from "lucide-react";
 import iconCheckai from "../img/icon_checkai.png";
 
-function Login({ onLogin }) {
+function Login({ onLogin, setNomeUsuario }) {
 
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
@@ -53,7 +53,7 @@ function Login({ onLogin }) {
     ? "http://localhost:5259/api/Usuario/login"
     : "http://localhost:5259/api/Usuario";
 
-const resposta = await fetch(url, {
+    const resposta = await fetch(url, {
     method: "POST",
     headers: {
         "Content-Type": "application/json"
@@ -78,10 +78,13 @@ const resposta = await fetch(url, {
             if (resposta.ok) {
 
                 if (modo === "login") {
-                    localStorage.setItem("token", dados.token);
-                    localStorage.setItem("nomeUsuario", nome);
-                    onLogin(true);
-                } else {
+                localStorage.setItem("token", dados.token);
+                localStorage.setItem("nomeUsuario", nome);
+
+                setNomeUsuario(nome);
+                onLogin(true);
+
+                }else {
                     setMensagem(
                         dados.mensagem || "Cadastro realizado com sucesso!"
                     );

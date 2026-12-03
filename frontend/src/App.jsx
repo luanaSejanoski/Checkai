@@ -8,8 +8,10 @@ import Login from './components/Login'
 import { useState } from 'react'
 
 function App({nome, email}) {
+
 const [logado, setLogado] = useState(
     Boolean(localStorage.getItem("token")))
+
 const [pagina, setPagina] = useState("dashboard")
 const [historico, setHistorico] = useState("historico")
 const [perfil, setPerfil] = useState("perfil")
@@ -18,15 +20,19 @@ const [nomeUsuario, setNomeUsuario] = useState(
     localStorage.getItem("nomeUsuario") || ""
 );
 
-function sair(){
-  if(window.confirm("Deseja realmente sair?")){
-    localStorage.removeItem("token");
-    setLogado(false);
-  }
+  function sair(){
+     if (window.confirm("Deseja realmente sair?")) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("nomeUsuario");
+
+        setNomeUsuario("");
+        setLogado(false);
+    }
 }
 
     if(!logado){
-      return <Login onLogin={setLogado}/>
+      return <Login onLogin={setLogado}
+              setNomeUsuario={setNomeUsuario}/>
 
     }
       return <div className="app">
