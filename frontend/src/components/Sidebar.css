@@ -16,7 +16,6 @@
     flex-shrink: 0;
 }
 
-/* Logo */
 .sidebar-logo {
     display: flex;
     align-items: center;
@@ -66,13 +65,12 @@
 }
 
 .sidebar li:hover {
-    background-color: var(--roxo);
+    background: linear-gradient(90deg, var(--roxo), var(--amarelo));
 }
 
 .sidebar li.ativo {
-    background: linear-gradient(90deg, var(--roxo), var(--lilas));
+    background: linear-gradient(90deg, var(--roxo), var(--amarelo));
 }
-
 
 .sidebar {
     position: relative;
@@ -88,25 +86,4 @@
     background: #65209A;
     border-radius: 65% 35% 0 0;
     z-index: 0;
-}
-
-.sidebar-decoracao .folhas {
-    position: absolute;
-    width: 95px;
-    height: 95px;
-    color: #C670FF;
-    left: 35px;
-    bottom: 35px;
-    stroke-width: 1.5;
-    transform: rotate(-15deg);
-}
-
-.sidebar-decoracao .coracao {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    color: #EEC7FC;
-    left: 125px;
-    bottom: 50px;
-    transform: rotate(15deg);
 }

@@ -1,8 +1,4 @@
 
-/* =================================
-   DASHBOARD
-================================= */
-
 .dashboard {
     position: relative;
     box-sizing: border-box;
@@ -12,10 +8,6 @@
     padding: 40px 60px;
     background-color: #F8F4FC;
 }
-
-/* =================================
-   CABEÇALHO
-================================= */
 
 .dashboard-cabecalho {
     position: relative;
@@ -34,10 +26,6 @@
     font-size: 18px;
     margin: 0;
 }
-
-/* =================================
-   CARDS DE RESUMO
-================================= */
 
 .dashboard .cards {
     position: relative;
@@ -119,10 +107,6 @@
     font-size: 38px;
 }
 
-/* =================================
-   TÍTULO DOS HÁBITOS
-================================= */
-
 .dashboard .titulo-habitos {
     display: flex;
     align-items: center;
@@ -141,10 +125,6 @@
     background-color: #B56AE8;
 }
 
-/* =================================
-   LISTA DE HÁBITOS
-================================= */
-
 .dashboard-lista-habitos {
     position: relative;
     z-index: 1;
@@ -153,10 +133,6 @@
     gap: 15px;
     max-width: 1020px;
 }
-
-/* =================================
-   CARTÕES DE HÁBITOS
-================================= */
 
 .dashboard .dashboard-habito-card {
     position: relative;
@@ -195,8 +171,6 @@
     background-color: #FFD52E;
 }
 
-/* Conteúdo */
-
 .dashboard .dashboard-habito-conteudo {
     flex: 1;
     min-width: 0;
@@ -230,7 +204,6 @@
     font-size: 28px;
 }
 
-/* Checkbox */
 
 .dashboard .habito-checkbox {
     width: 30px;

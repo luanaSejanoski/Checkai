@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react"
 import HabitoCard from './HabitoCard'
+import './MeusHabitos.css';
+import { UserRound, ClipboardList, CalendarDays } from "lucide-react";
 
 function MeusHabitos() {
     const [habitos, setHabitos] = useState([]);
@@ -113,80 +115,123 @@ function MeusHabitos() {
     }
 }
 
-  return (
-    <>
+ 
+return (
+    <main className="pagina-habitos">
+
         <div className="cabecalho-habitos">
-            <h1 className="meus-habitos-titulo">Meus hábitos</h1>
-
-            <div className="acoes-habitos-form">
-            <button className="adicionar-habito" onClick={
-                () => setMostrarForm(true)
-            }>
-                + Adicionar hábito</button> 
-
-        {mostrarForm && (
-            <div className="form-habitos">
-
-                <div className="campo-formulario">
-                <label htmlFor="nome">Nome:</label>
-                <input
-                    id="nome"
-                    value={nome}
-                    onChange={(e) => setNome(e.target.value)}
-                /> <br /><br />
-
-                    {erros.Nome && <p>{mensagemErro("Nome", erros.Nome[0])}</p>}
-                </div>
-
-                <div className="campo-formulario">
-                <label htmlFor="descricao">Descrição:</label>
-                <input 
-                    id="descricao"
-                    value={descricao}
-                    onChange={(e) => setDescricao(e.target.value)}
-                    /> <br /><br />
-
-                    {erros.Descricao && <p>{mensagemErro("Descricao", erros.Descricao[0])}</p>}
-                </div>
-
-                <div className="campo-formulario">
-                <label htmlFor="metaDias">Meta de dias: </label>
-                <input 
-                    id="metaDias"
-                    value={metaDias}
-                    onChange={(e) => setMetaDias(e.target.value)} 
-                    /> <br /><br />
-
-                    {erros.MetaDias && <p>{mensagemErro("MetaDias", erros.MetaDias[0])}</p>}
-                </div>
-         
-                <div className="botoes">
-                <button onClick={() => CriarHabito()}
-                    >Salvar</button>
-                <button onClick={() => setMostrarForm(false)}
-                    >Cancelar</button>
-                </div>
-            </div>
-)}
-          </div>
-        </div>
-
-        <div className="habitos-grid">
-            {habitos.map((habito) => (
-                <HabitoCard
-                    key={habito.id}
-                    id={habito.id}
-                    nome={habito.nome}
-                    descricao={habito.descricao}
-                    metaDias={habito.metaDias}
-                    excluir={ExcluirHabito}
-                    buscarHabitos={buscarHabitos}
-                    modo="gerenciamento"
+            <h1 className="meus-habitos-titulo">
+                Meus hábitos
+                <img
+                    src="/src/img/icon_checkai.png"
+                    alt="Logo Checkaí"
+                    className="icone-titulo-habitos"
                 />
-            ))}
+            </h1>
+
+            <button
+                className="adicionar-habito"
+                onClick={() => setMostrarForm(!mostrarForm)}
+            >
+                + Adicionar hábito
+            </button>
         </div>
-    </>
-)
+
+        <div className="conteudo-habitos">
+
+            <div className="habitos-grid">
+                {habitos.map((habito) => (
+                    <HabitoCard
+                        key={habito.id}
+                        id={habito.id}
+                        nome={habito.nome}
+                        descricao={habito.descricao}
+                        metaDias={habito.metaDias}
+                        excluir={ExcluirHabito}
+                        buscarHabitos={buscarHabitos}
+                        modo="gerenciamento"
+                    />
+                ))}
+            </div>
+
+            {mostrarForm && (
+                <div className="form-habitos">
+
+                    <div className="campo-formulario">
+                        <label htmlFor="nome">Nome:</label>
+
+                        <div className="campo-input-habito">
+                            <UserRound />
+                            <input
+                                id="nome"
+                                value={nome}
+                                onChange={(e) => setNome(e.target.value)}
+                            />
+                        </div>
+
+                        {erros.Nome && (
+                            <p>{mensagemErro("Nome", erros.Nome[0])}</p>
+                        )}
+                    </div>
+
+                    <div className="campo-formulario">
+                        <label htmlFor="descricao">Descrição:</label>
+
+                        <div className="campo-input-habito">
+                            <ClipboardList />
+                            <input
+                                id="descricao"
+                                value={descricao}
+                                onChange={(e) => setDescricao(e.target.value)}
+                            />
+                        </div>
+
+                        {erros.Descricao && (
+                            <p>{mensagemErro("Descricao", erros.Descricao[0])}</p>
+                        )}
+                    </div>
+
+                    <div className="campo-formulario">
+                        <label htmlFor="metaDias">Meta de dias:</label>
+
+                        <div className="campo-input-habito">
+                            <CalendarDays />
+                            <input
+                                id="metaDias"
+                                type="number"
+                                min="1"
+                                max="365"
+                                value={metaDias}
+                                onChange={(e) => setMetaDias(e.target.value)}
+                            />
+                        </div>
+
+                        {erros.MetaDias && (
+                            <p>{mensagemErro("MetaDias", erros.MetaDias[0])}</p>
+                        )}
+                    </div>
+
+                    <div className="botoes-form-habito">
+                        <button onClick={CriarHabito}>
+                            Salvar
+                        </button>
+
+                        <button onClick={() => {
+                            setMostrarForm(false);
+                            setErros({});
+                        }}>
+                            Cancelar
+                        </button>
+                    </div>
+
+                </div>
+            )}
+
+        </div>
+
+    </main>
+);
+
 }
 
 export default MeusHabitos;

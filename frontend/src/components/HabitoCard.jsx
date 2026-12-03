@@ -160,35 +160,41 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
 
                 {modo === "gerenciamento" && (
                     <>
-                        {editando && (
-                            <div className="form-edicao">
-                                <input
-                                    value={nomeEditado}
-                                    onChange={(e) => setNomeEditado(e.target.value)}
-                                />
+                    {editando && (
+                        <div className="form-edicao">
 
-                                <input
-                                    value={descEditada}
-                                    onChange={(e) => setDescEditada(e.target.value)}
-                                />
+                        <input
+                            className="campo-edicao-habito"
+                            value={nomeEditado}
+                            onChange={(e) => setNomeEditado(e.target.value)}
+                    />
 
-                                <input
-                                    value={metaDiasEditado}
-                                    onChange={(e) => setMetaDiasEditado(e.target.value)}
-                                />
+                        <input
+                            className="campo-edicao-habito"
+                            value={descEditada}
+                            onChange={(e) => setDescEditada(e.target.value)}
+                    />
 
-                                <div className="botoes">
-                                    <button onClick={() => salvarEdicao(id)}>
-                                        Salvar
-                                    </button>
+                        <input
+                            className="campo-edicao-habito"
+                            type="number"
+                            min="1"
+                            max="365"
+                            value={metaDiasEditado}
+                            onChange={(e) => setMetaDiasEditado(e.target.value)}
+                    />
 
-                                    <button onClick={() => setEditando(false)}>
-                                        Cancelar
-                                    </button>
-                                </div>
-                            </div>
-                        )}
+                    <div className="botoes">
+                        <button onClick={() => salvarEdicao(id)}>
+                            Salvar
+                        </button>
 
+                        <button onClick={() => setEditando(false)}>
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            )}
                         {!editando && (
                             <div className="botoes">
                                 <button onClick={() => setEditando(true)}>
