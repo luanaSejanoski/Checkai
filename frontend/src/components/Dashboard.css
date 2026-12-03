@@ -152,7 +152,6 @@
 }
 
 /* Faixa lateral colorida */
-
 .dashboard .dashboard-habito-card::before {
     content: "";
     position: absolute;
@@ -163,12 +162,14 @@
     background-color: #8135CB;
 }
 
-.dashboard .dashboard-habito-card:nth-child(2)::before {
+/* Cards pares: amarelo */
+.dashboard .dashboard-habito-card:nth-child(even)::before {
     background-color: var(--amarelo);
 }
 
-.dashboard .dashboard-habito-card:nth-child(3)::before {
-    background-color: #FFD52E;
+/* Cards ímpares: roxo */
+.dashboard .dashboard-habito-card:nth-child(odd)::before {
+    background-color: #8135CB;
 }
 
 .dashboard .dashboard-habito-conteudo {

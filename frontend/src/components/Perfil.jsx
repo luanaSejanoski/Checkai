@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import './Perfil.css';
+import { Check, Target, CalendarCheck, ChartNoAxesCombined, UserRound, Mail } from "lucide-react";
 
 function Perfil(){
 
@@ -93,10 +95,11 @@ function Perfil(){
                <div className="perfil-card">
 
                 <div className="foto-perfil">
-                    <span>L</span>
+                    <span>{nome ? nome.charAt(0).toLocaleUpperCase() : "?"}</span>
                 </div>
+                
 
-                <label>Nome:</label><br />
+                <label>Nome:</label>
                 <input
                     type="text"
                     value={nome}
@@ -105,7 +108,7 @@ function Perfil(){
                 /><br /><br />
                 
 
-                <label>E-mail:</label><br />
+                <label>E-mail:</label>
                 <input
                     type="email"
                     value={email}
@@ -144,24 +147,32 @@ function Perfil(){
             <div className="jornada-card">
 
                 <div className="cards-jornada">
-                <h2>📊 Minha jornada</h2>
+                <h2 className="titulo-jornada"> <ChartNoAxesCombined />  
+                       Minha jornada
+                </h2>
 
                 <div className="estatisticas">
 
                     <div className="estatistica">
-                        <span className="icone-estatistica">✓</span><br /><br />
+                        <span className="icone-estatistica">
+                            <Check/>
+                        </span><br /><br />
                         <strong>{estatisticas.habitosCriados}</strong><br />
                         <p>Hábitos criados</p>
                     </div>
 
                     <div className="estatistica">
-                        <span className="icone-estatistica">◎</span><br /><br />
+                        <span className="icone-estatistica">
+                            <Target/>
+                        </span><br /><br />
                         <strong>{estatisticas.metasConcluidas}</strong><br />
                         <p>Metas concluídas</p>
                     </div>
 
                     <div className="estatistica">
-                        <span className="icone-estatistica">▣</span><br /><br />
+                        <span className="icone-estatistica">
+                            <CalendarCheck/>
+                        </span><br /><br />
                         <strong>{estatisticas.diasRegistrados}</strong><br />
                         <p>Dias registrados</p>
                     </div>
