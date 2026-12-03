@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react"
+import './Historico.css';
 
 function Historico(){
 
     const [habitos, setHabitos] = useState([]);
     const [habSelecionado, setHabSelecionado] = useState("");
     const [historico, setHistorico] = useState([]);
-    const [dropdownAberto, setDropdownAberto] = useState(false);
     const [pesquisa, setPesquisa] = useState("");
 
     useEffect(() => {
@@ -36,7 +36,12 @@ useEffect(() => {
 
         console.log("dados dos hábitos:", dados);
         setHabitos(dados);
-        setHabSelecionado(dados[0].id);
+            if (dados.length > 0) {
+                setHabSelecionado(dados[0].id);
+            } else {
+                setHabSelecionado("");
+                setHistorico([]);
+            }
     }
     
     async function buscarHistorico(id){
@@ -68,27 +73,37 @@ useEffect(() => {
         type="text"
         placeholder="Pesquisar hábito..."
         value={pesquisa}
-        onChange={(e) => setPesquisa(e.target.value)}
+        onChange={(e) => {
+            setPesquisa(e.target.value);
+        }}
     />
 
     <div className="opcoes-habitos">
-    {habitos
-        .filter(habito =>
+        {habitos
+            .filter(habito =>
+                habito.nome.toLowerCase().includes(pesquisa.toLowerCase())
+            )
+            .map((habito) => (
+                <div
+                    className="item-habito"
+                    key={habito.id}
+                    onClick={() => {
+                        setHabSelecionado(habito.id);
+                        setPesquisa("");
+                        setDropdownAberto(false);
+                    }}
+                >
+                    {habito.nome}
+                </div>
+            ))}
+
+        {habitos.filter(habito =>
             habito.nome.toLowerCase().includes(pesquisa.toLowerCase())
-        )
-        .map((habito) => (
-            <div
-                className="item-habito"
-                key={habito.id}
-                onClick={() => {
-                    setHabSelecionado(habito.id);
-                }}
-            >
-                {habito.nome}
-            </div>
-        ))}
-        </div>
-</div>
+        ).length === 0 && (
+            <p className="nenhum-habito">Nenhum hábito encontrado</p>
+        )}
+    </div>
+    </div>
         
 
          <div className="historico-grid">

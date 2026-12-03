@@ -64,7 +64,7 @@
 }
 
 .dashboard .card:nth-child(3) {
-    background-color: #FFF7D9;
+    background-color: #fff8dd;
     border-color: #F5E8B3;
 }
 
@@ -125,7 +125,7 @@
     background-color: #B56AE8;
 }
 
-.dashboard-lista-habitos {
+.lista-habitos-dashboard {
     position: relative;
     z-index: 1;
     display: flex;
@@ -164,7 +164,7 @@
 }
 
 .dashboard .dashboard-habito-card:nth-child(2)::before {
-    background-color: #C17AF0;
+    background-color: var(--amarelo);
 }
 
 .dashboard .dashboard-habito-card:nth-child(3)::before {
@@ -187,6 +187,11 @@
     color: #72558F;
     font-size: 15px;
     margin: 3px 0;
+}
+
+.dashboard .dashboard-habito-textos p {
+    text-align: left;
+    font-size: 17px;
 }
 
 /* Ícone circular do hábito */

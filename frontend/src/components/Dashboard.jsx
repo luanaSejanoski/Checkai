@@ -129,7 +129,7 @@ return (
 
         <h2 className="titulo-habitos">Hábitos de hoje</h2>
 
-        <div className="lista-habitos">
+        <div className="lista-habitos-dashboard">
             {habitos.map((habito) => {
                 const concluidoHoje = logs.some(
                     log => log.habitoId == habito.id

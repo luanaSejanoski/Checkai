@@ -35,7 +35,7 @@
     padding: 11px 20px;
     border: none;
     border-radius: 9px;
-    background: var(--roxo);
+    background: var(--lilas);
     color: var(--roxo-escuro);
     font-size: 15px;
     font-weight: 600;
@@ -127,7 +127,35 @@
     font-size: 16px;
 }
 
-/* botões ediatr e excluir*/
+/* Cards alternados: roxo e amarelo */
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(odd) {
+    background-color: #F3EAFB;
+    border-color: #E5D3F5;
+}
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(odd)::before {
+    background-color: var(--roxo);
+}
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(odd)::after {
+    background-color: #DDB5F8;
+}
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(even) {
+    background-color: #faf5e0;
+    border-color: #F5E8B3;
+}
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(even)::before {
+    background-color: var(--amarelo-escuro);
+}
+
+.pagina-habitos .habitos-grid .habito-card.gerenciamento:nth-child(even)::after {
+    background-color: #FFE47A;
+}
+
+/* botões editar */
 
 .pagina-habitos .habito-card.gerenciamento .botoes {
     display: flex;
@@ -199,8 +227,6 @@
     pointer-events: none;
 }
 
-/* CAMPOS DO FORMULÁRIO DE ADICIONAR */
-
 .campo-formulario {
     display: flex;
     flex-direction: column;
@@ -256,8 +282,6 @@
     font-size: 13px;
 }
 
-/* BOTÕES DO FORMULÁRIO */
-
 .botoes-form-habito {
     position: relative;
     z-index: 1;
@@ -292,7 +316,6 @@
     filter: brightness(0.97);
 }
 
-/* CAMPOS DE EDIÇÃO DENTRO DO CARD */
 
 .campo-edicao-habito {
     display: block;
