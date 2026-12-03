@@ -183,3 +183,35 @@
     font-size: 20px;
     cursor: pointer;
 }
+
+.mensagem-login {
+    color: var(--roxo-escuro);
+    font-size: 16px;
+    text-align: center;
+    margin: 15px 0 0;
+    position: relative;
+    z-index: 2;
+}
+
+.alternar-modo {
+    text-align: center;
+    color: var(--roxo-escuro);
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.alternar-modo span {
+    color: var(--roxo-escuro);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mensagem-login {
+    position: relative;
+    z-index: 2;
+    color: var(--roxo-escuro);
+    font-size: 16px;
+    text-align: center;
+    margin: 15px 0 0;
+}

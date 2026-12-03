@@ -100,7 +100,7 @@ useEffect(() => {
         {habitos.filter(habito =>
             habito.nome.toLowerCase().includes(pesquisa.toLowerCase())
         ).length === 0 && (
-            <p className="nenhum-habito">Nenhum hábito encontrado</p>
+            <p className="nenhum-habito"> Nenhum hábito encontrado.</p>
         )}
     </div>
     </div>

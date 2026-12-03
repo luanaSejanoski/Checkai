@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import './Perfil.css';
 import { Check, Target, CalendarCheck, ChartNoAxesCombined, UserRound, Mail } from "lucide-react";
 
-function Perfil(){
+function Perfil({ setNomeUsuario }){
 
     const [editando, setEditando] = useState(false);
     const [nome, setNome] = useState("");
@@ -65,6 +65,10 @@ function Perfil(){
         if(resposta.ok){
             setNomeOriginal(dados.nome);
             setEmailOriginal(dados.email);
+
+               localStorage.setItem("nomeUsuario", dados.nome);
+               setNomeUsuario(dados.nome);
+
             setEditando(false);
         }
     }

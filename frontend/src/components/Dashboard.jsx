@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import './Dashboard.css';
 import { ClipboardList, CircleCheck, Flame } from "lucide-react";
 
-function Dashboard() {
+function Dashboard({ nomeUsuario }) {
   useEffect(() => {
 
     async function buscarHabitos() {
@@ -96,8 +96,6 @@ function Dashboard() {
   function removerHabDashboard(id){
     setHabitos(habitos.filter(habito => habito.id !== id));
   }
-
-  const nomeUsuario = localStorage.getItem("nomeUsuario");
 
 return (
     <main className="dashboard">

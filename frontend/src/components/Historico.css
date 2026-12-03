@@ -177,3 +177,8 @@ body{
 .opcoes-habitos::-webkit-scrollbar-track {
     background-color: transparent;
 }
+
+.nenhum-habito{
+    margin-left: 15px;
+    color: var(--roxo-escuro);
+}

@@ -8,10 +8,15 @@ import Login from './components/Login'
 import { useState } from 'react'
 
 function App({nome, email}) {
-const [logado, setLogado] = useState(false)
+const [logado, setLogado] = useState(
+    Boolean(localStorage.getItem("token")))
 const [pagina, setPagina] = useState("dashboard")
 const [historico, setHistorico] = useState("historico")
 const [perfil, setPerfil] = useState("perfil")
+
+const [nomeUsuario, setNomeUsuario] = useState(
+    localStorage.getItem("nomeUsuario") || ""
+);
 
 function sair(){
   if(window.confirm("Deseja realmente sair?")){
@@ -28,10 +33,15 @@ function sair(){
   <Sidebar setPagina={setPagina} sair={sair} />
 
   <main className="conteudo">
-    {pagina === "dashboard" && <Dashboard />}
+    {pagina === "dashboard" && (
+      <Dashboard nomeUsuario={nomeUsuario} />
+    )}
+
+    {pagina === "perfil" && (
+      <Perfil setNomeUsuario={setNomeUsuario} />
+    )}
     {pagina === "habitos" && <MeusHabitos />}
     {pagina === "historico" && <Historico/>}
-    {pagina === "perfil" && <Perfil/>}
   </main>
 </div>
   
