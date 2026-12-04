@@ -25,27 +25,32 @@ function Login({ onLogin, setNomeUsuario }) {
 
     const autenticar = async () => {
 
-        setMensagem("");
+    setMensagem("");
 
-        if (!nome.trim()) {
-            setMensagem("Nome é obrigatório.");
-            return;
-        }
+    if (!nome.trim()) {
+        setMensagem("Nome é obrigatório.");
+        return;
+    }
 
-        if (!email.trim()) {
-            setMensagem("E-mail é obrigatório.");
-            return;
-        }
+    if (!email.trim()) {
+        setMensagem("E-mail é obrigatório.");
+        return;
+    }
 
-        if (!senha.trim()) {
-            setMensagem("Senha é obrigatória.");
-            return;
-        }
+    if (modo === "cadastro" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setMensagem("Digite um e-mail válido.");
+        return;
+    }
 
-        if (modo === "cadastro" && senha !== confirmarSenha) {
-            setMensagem("As senhas não coincidem.");
-            return;
-        }
+    if (!senha.trim()) {
+        setMensagem("Senha é obrigatória.");
+        return;
+    }
+
+    if (modo === "cadastro" && senha !== confirmarSenha) {
+        setMensagem("As senhas não coincidem.");
+        return;
+    }
 
         try {
 
