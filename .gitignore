@@ -20,3 +20,12 @@ obj/
 
 #Data base
 *.db
+
+# Dependências
+node_modules/
+
+# Arquivos gerados
+dist/
+
+# Variáveis de ambiente
+.env
