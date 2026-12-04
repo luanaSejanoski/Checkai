@@ -26,7 +26,7 @@ function MeusHabitos() {
 
         if(campo == "Descricao"){
             if(mensagem.includes("required")){
-                return "A descrição é obrigatótia!";
+                return "A descrição é obrigatória!";
             }
             if(mensagem.includes("minimum length")){
                 return "A descrição deve ter no mínimo 5 caracteres!";
@@ -79,19 +79,20 @@ function MeusHabitos() {
         body: JSON.stringify({
             nome: nome,
             descricao: descricao,
-            metaDias: metaDias
+            metaDias: Number(metaDias)
         })
      });
 
      const dados = await resposta.json();
 
-     if(!resposta.ok){
-        console.log(dados);
+    if (!resposta.ok) {
+          console.log("Resposta da API:", dados);
+        setErros(dados.errors || dados);
         return;
-     }
+    }
 
-     setErros({});
-     buscarHabitos();
+    setErros({});
+    buscarHabitos();
 
     setNome("");
     setDescricao("");

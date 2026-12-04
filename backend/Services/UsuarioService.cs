@@ -69,7 +69,7 @@ public string? Login(LoginUsuarioDto dto)
         issuer: jwtSettings["Issuer"],
         audience: jwtSettings["Audience"],
         claims: claims,
-        expires: DateTime.UtcNow.AddMinutes(15),
+        expires: DateTime.UtcNow.AddHours(1),
         signingCredentials: credenciais
 );
 

@@ -12,11 +12,54 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
     const [metaDiasEditado, setMetaDiasEditado] = useState(metaDias);
     const [msgMeta, setMsgMeta] = useState("");
     const [diasRestantes, setDiasRestantes] = useState(0);
+    const [errosEdicao, setErrosEdicao] = useState({});
 
     useEffect(() => {
         buscarSequencia();
         buscarProgresso();
     }, [id]);
+
+    function abrirEdicao() {
+    setNomeEditado(nome);
+    setDescEditada(descricao);
+    setMetaDiasEditado(metaDias);
+    setErrosEdicao({});
+    setEditando(true);
+}
+
+    function mensagemErro(campo, mensagem) {
+    if (campo === "Nome") {
+        if (mensagem.includes("required")) {
+            return "Nome é obrigatório!";
+        }
+        if (mensagem.includes("minimum length")) {
+            return "O nome deve ter no mínimo 3 caracteres!";
+        }
+        if (mensagem.includes("maximum length")) {
+            return "O nome deve ter no máximo 100 caracteres!";
+        }
+    }
+
+    if (campo === "Descricao") {
+        if (mensagem.includes("required")) {
+            return "A descrição é obrigatória!";
+        }
+        if (mensagem.includes("minimum length")) {
+            return "A descrição deve ter no mínimo 5 caracteres!";
+        }
+        if (mensagem.includes("maximum length")) {
+            return "A descrição deve ter no máximo 300 caracteres!";
+        }
+    }
+
+    if (campo === "MetaDias") {
+        if (mensagem.includes("between")) {
+            return "A meta deve ser entre 1 e 365 dias!";
+        }
+    }
+
+    return mensagem;
+}
 
     async function buscarSequencia() {
         const token = localStorage.getItem("token");
@@ -39,7 +82,6 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
     }, [concluido]);
 
     async function marcarConcluido(novoEstado) {
-        console.log("marcarConcluido foi chamada");
 
         const token = localStorage.getItem("token");
 
@@ -75,32 +117,35 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
         }
     }
 
-    async function salvarEdicao(id) {
-        console.log("Meta dias enviada:", metaDiasEditado);
+   async function salvarEdicao(id) {
+    const token = localStorage.getItem("token");
 
-        const token = localStorage.getItem("token");
+    const resposta = await fetch(`http://localhost:5259/api/Habitos/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            nome: nomeEditado,
+            descricao: descEditada,
+            metaDias: Number(metaDiasEditado)
+        })
+    });
 
-        const resposta = await fetch(`http://localhost:5259/api/Habitos/${id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                nome: nomeEditado,
-                descricao: descEditada,
-                metaDias: metaDiasEditado
-            })
-        });
+    const dados = await resposta.json();
 
-        if (resposta.ok) {
-            buscarHabitos();
-            setEditando(false);
-        }
+    if (!resposta.ok) {
+        setErrosEdicao(dados.errors || dados);
+        return;
     }
 
+    setErrosEdicao({});
+    buscarHabitos();
+    setEditando(false);
+}
+
     async function buscarProgresso() {
-        console.log("buscarProgresso foi chamada");
 
         const token = localStorage.getItem("token");
 
@@ -119,8 +164,6 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
 
         return dados;
     }
-
-    console.log("META DIAS NO CARD:", metaDias);
 
     return (
         <div className={
@@ -168,12 +211,24 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
                             value={nomeEditado}
                             onChange={(e) => setNomeEditado(e.target.value)}
                     />
+                        {errosEdicao.Nome && (
+                            <p className="erro-edicao">
+                                {mensagemErro("Nome", errosEdicao.Nome[0])}
+                            </p>
+                        )}
 
                         <input
                             className="campo-edicao-habito"
                             value={descEditada}
                             onChange={(e) => setDescEditada(e.target.value)}
-                    />
+                        />
+
+                        {errosEdicao.Descricao && (
+                            <p className="erro-edicao">
+                                {mensagemErro("Descricao", errosEdicao.Descricao[0])}
+                            </p>
+                        
+)}
 
                         <input
                             className="campo-edicao-habito"
@@ -182,14 +237,25 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
                             max="365"
                             value={metaDiasEditado}
                             onChange={(e) => setMetaDiasEditado(e.target.value)}
-                    />
+                        />
+
+                        {errosEdicao.MetaDias && (
+                            <p className="erro-edicao">
+                                {mensagemErro("MetaDias", errosEdicao.MetaDias[0])}
+                            </p>
+)}
+
+                            
 
                     <div className="botoes">
                         <button onClick={() => salvarEdicao(id)}>
                             Salvar
                         </button>
 
-                        <button onClick={() => setEditando(false)}>
+                        <button onClick={() => {
+                            setEditando(false);
+                            setErrosEdicao({});
+                        }}>
                             Cancelar
                         </button>
                     </div>
@@ -197,11 +263,23 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
             )}
                         {!editando && (
                             <div className="botoes">
-                                <button onClick={() => setEditando(true)}>
+                                <button onClick={() => {
+                                    setNomeEditado(nome);
+                                    setDescEditada(descricao);
+                                    setMetaDiasEditado(metaDias);
+                                    setErrosEdicao({});
+                                    setEditando(true);
+                                }}>
                                     Editar
                                 </button>
 
-                                <button onClick={() => excluir(id)}>
+                                <button onClick={() => {
+                                    setNomeEditado(nome);
+                                    setDescEditada(descricao);
+                                    setMetaDiasEditado(metaDias);
+                                    setErrosEdicao({});
+                                    setEditando(false);
+                                }}>
                                     Excluir
                                 </button>
                             </div>

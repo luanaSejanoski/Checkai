@@ -65,7 +65,9 @@ useEffect(() => {
     }
 
     return (
-        <div>
+    <div>
+
+        <div className="historico-cabecalho">
 
     <div className="lista-habitos">
 
@@ -104,16 +106,17 @@ useEffect(() => {
         )}
     </div>
     </div>
-        
+
+        </div>
 
          <div className="historico-grid">
-        {historico.map((dia) =>(
+            {historico.map((dia) =>(
             <div className={dia.concluido ? "dia-historico concluido" : "dia-historico nao-concluido"} 
-                key={dia.data}>
+                 key={dia.data}>
               <p>{new Date(dia.data).toLocaleDateString("pt-BR")}</p>
               <p>{dia.concluido ? "✓" : "✗"}</p>
-              {dia.mensagem &&(
-               <p>{dia.mensagem}</p> 
+                 {dia.mensagem &&(
+              <p>{dia.mensagem}</p> 
               )}
             </div>
         ))}

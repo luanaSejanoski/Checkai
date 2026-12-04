@@ -5,6 +5,7 @@ import { Check, Target, CalendarCheck, ChartNoAxesCombined, UserRound, Mail } fr
 function Perfil({ setNomeUsuario }){
 
     const [editando, setEditando] = useState(false);
+    const [erros, setErros] = useState({});
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [nomeOriginal, setNomeOriginal] = useState("");
@@ -43,6 +44,26 @@ function Perfil({ setNomeUsuario }){
     }
 
     async function salvarPerfil(){
+
+        const novosErros = {};
+
+        if (!nome.trim()) {
+            novosErros.nome = "O nome é obrigatório!";
+        }
+
+        if (!email.trim()) {
+            novosErros.email = "O e-mail é obrigatório!";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            novosErros.email = "Digite um e-mail válido!";
+        }
+
+        if (Object.keys(novosErros).length > 0) {
+            setErros(novosErros);
+            return;
+        }
+
+        setErros({});
+
         const token = localStorage.getItem("token");
 
         const resposta = await fetch("http://localhost:5259/api/Usuario/perfil", {
@@ -66,10 +87,14 @@ function Perfil({ setNomeUsuario }){
             setNomeOriginal(dados.nome);
             setEmailOriginal(dados.email);
 
-               localStorage.setItem("nomeUsuario", dados.nome);
-               setNomeUsuario(dados.nome);
+            localStorage.setItem("nomeUsuario", dados.nome);
+            setNomeUsuario(dados.nome);
 
+            setErros({});
             setEditando(false);
+        }
+        else {
+            setErros({ geral: dados.mensagem || "Não foi possível atualizar o perfil." });
         }
     }
 
@@ -109,8 +134,9 @@ function Perfil({ setNomeUsuario }){
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     readOnly={!editando}
-                /><br /><br />
                 
+                />{erros.nome && <p className="erro-perfil">{erros.nome}</p>}
+                <br/>
 
                 <label>E-mail:</label>
                 <input
@@ -118,7 +144,11 @@ function Perfil({ setNomeUsuario }){
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     readOnly={!editando}
-                /><br /><br />
+                    />
+                    {erros.email && <p className="erro-perfil">{erros.email}</p>}
+                    {erros.geral && <p className="erro-perfil">{erros.geral}</p>}
+                <br/>
+
 
                 {editando ? (
                     <>
@@ -130,6 +160,7 @@ function Perfil({ setNomeUsuario }){
                         <button onClick={() => {
                          setNome(nomeOriginal);
                          setEmail(emailOriginal);
+                         setErros({});
                          setEditando(false);
                         }}
                          className="perfil-cancelar"

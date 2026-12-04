@@ -278,7 +278,7 @@
 
 .campo-formulario p {
     margin: 0;
-    color: #D64545;
+    color: var(--roxo-escuro);
     font-size: 13px;
 }
 
@@ -336,4 +336,10 @@
 .campo-edicao-habito:focus {
     border-color: var(--roxo);
     box-shadow: 0 0 0 3px rgba(198, 112, 255, 0.15);
+}
+
+.erro-edicao {
+    margin: -5px 0 10px;
+    color: var(--roxo-escuro);
+    font-size: 16px;
 }
