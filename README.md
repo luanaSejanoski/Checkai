@@ -70,7 +70,7 @@ O frontend foi desenvolvido em React, consumindo os endpoints da API por meio de
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/luanaSejanoski/Checkai.git
 cd Checkai
 ```
 
