@@ -343,3 +343,8 @@
     color: var(--roxo-escuro);
     font-size: 16px;
 }
+
+.mensagem-erro {
+    color: var(--roxo-escuro);
+    font-size: 16px !important;
+}

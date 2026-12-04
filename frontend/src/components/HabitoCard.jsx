@@ -273,13 +273,7 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
                                     Editar
                                 </button>
 
-                                <button onClick={() => {
-                                    setNomeEditado(nome);
-                                    setDescEditada(descricao);
-                                    setMetaDiasEditado(metaDias);
-                                    setErrosEdicao({});
-                                    setEditando(false);
-                                }}>
+                                <button onClick={() => excluir(id)}>
                                     Excluir
                                 </button>
                             </div>

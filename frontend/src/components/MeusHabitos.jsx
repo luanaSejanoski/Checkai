@@ -171,7 +171,9 @@ return (
                         </div>
 
                         {erros.Nome && (
-                            <p>{mensagemErro("Nome", erros.Nome[0])}</p>
+                           <p className="mensagem-erro">
+                                {mensagemErro("Nome", erros.Nome[0])}
+                            </p>
                         )}
                     </div>
 
@@ -188,7 +190,9 @@ return (
                         </div>
 
                         {erros.Descricao && (
-                            <p>{mensagemErro("Descricao", erros.Descricao[0])}</p>
+                            <p className="mensagem-erro">
+                                {mensagemErro("Descricao", erros.Descricao[0])}
+                            </p>
                         )}
                     </div>
 
@@ -208,7 +212,9 @@ return (
                         </div>
 
                         {erros.MetaDias && (
-                            <p>{mensagemErro("MetaDias", erros.MetaDias[0])}</p>
+                            <p className="mensagem-erro">
+                                {mensagemErro("MetaDias", erros.MetaDias[0])}
+                            </p>
                         )}
                     </div>
 
