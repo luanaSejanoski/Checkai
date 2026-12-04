@@ -52,11 +52,11 @@ function Login({ onLogin, setNomeUsuario }) {
         return;
     }
 
-        try {
+    try {
 
-            const url = modo === "login"
-    ? "http://localhost:5259/api/Usuario/login"
-    : "http://localhost:5259/api/Usuario";
+    const url = modo === "login"
+        ? "http://localhost:5259/api/Usuario/login"
+        : "http://localhost:5259/api/Usuario";
 
     const resposta = await fetch(url, {
     method: "POST",

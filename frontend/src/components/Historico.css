@@ -82,8 +82,6 @@ body{
     padding-bottom: 35px;
 }
 
-/* Cartões */
-
 .dia-historico {
     position: relative;
     display: flex;
@@ -152,7 +150,6 @@ body{
     background-color: var(--lilas);
 }
 
-/* Mensagem opcional */
 
 .dia-historico p:nth-child(3) {
     position: relative;
