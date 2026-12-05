@@ -1,3 +1,4 @@
+
 import './App.css'
 import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
@@ -7,49 +8,70 @@ import Perfil from './components/Perfil'
 import Login from './components/Login'
 import { useState } from 'react'
 
-function App({nome, email}) {
+function App() {
 
-const [logado, setLogado] = useState(
-    Boolean(localStorage.getItem("token")))
+    const [logado, setLogado] = useState(
+        Boolean(localStorage.getItem("token"))
+    );
 
-const [pagina, setPagina] = useState("dashboard")
-const [historico, setHistorico] = useState("historico")
-const [perfil, setPerfil] = useState("perfil")
+    const [pagina, setPagina] = useState("dashboard");
 
-const [nomeUsuario, setNomeUsuario] = useState(
-    localStorage.getItem("nomeUsuario") || ""
-);
+    const [nomeUsuario, setNomeUsuario] = useState(
+        localStorage.getItem("nomeUsuario") || ""
+    );
 
-  function sair(){
-     if (window.confirm("Deseja realmente sair?")) {
+    function encerrarSessao() {
         localStorage.removeItem("token");
         localStorage.removeItem("nomeUsuario");
 
         setNomeUsuario("");
         setLogado(false);
     }
-}
 
-    if(!logado){
-      return <Login onLogin={setLogado}
-              setNomeUsuario={setNomeUsuario}/>
-
+    function sair() {
+        if (window.confirm("Deseja realmente sair?")) {
+            encerrarSessao();
+        }
     }
-      return <div className="app">
-  <Sidebar setPagina={setPagina} sair={sair} />
 
-  <main className="conteudo">
-    {pagina === "dashboard" && (
-      <Dashboard nomeUsuario={nomeUsuario} />
-    )}
+    if (!logado) {
+        return (
+            <Login
+                onLogin={setLogado}
+                setNomeUsuario={setNomeUsuario}
+            />
+        );
+    }
 
-    {pagina === "perfil" && (
-      <Perfil setNomeUsuario={setNomeUsuario} />
-    )}
-    {pagina === "habitos" && <MeusHabitos />}
-    {pagina === "historico" && <Historico/>}
-  </main>
-</div>
-  
+    return (
+        <div className="app">
+            <Sidebar setPagina={setPagina} sair={sair} />
+
+            <main className="conteudo">
+                {pagina === "dashboard" && (
+                    <Dashboard
+                        nomeUsuario={nomeUsuario}
+                        encerrarSessao={encerrarSessao}
+                    />
+                )}
+
+                {pagina === "perfil" && (
+                    <Perfil
+                        setNomeUsuario={setNomeUsuario}
+                        encerrarSessao={encerrarSessao}
+                    />
+                )}
+
+                {pagina === "habitos" && (
+                    <MeusHabitos encerrarSessao={encerrarSessao} />
+                )}
+
+                {pagina === "historico" && (
+                    <Historico encerrarSessao={encerrarSessao} />
+                )}
+            </main>
+        </div>
+    );
 }
-export default App
+
+export default App;

@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
 import './Historico.css';
+import { verificarResposta } from '../utils/verificarResposta';
 
-function Historico(){
+function Historico({ encerrarSessao }){
 
     const [habitos, setHabitos] = useState([]);
     const [habSelecionado, setHabSelecionado] = useState("");
@@ -30,7 +31,9 @@ useEffect(() => {
             "Authorization": `Bearer ${token}`
          }
 
-        })
+        });
+
+        if (!verificarResposta(resposta, encerrarSessao)) return;
         
         const dados = await resposta.json();
 
@@ -57,6 +60,8 @@ useEffect(() => {
                 "Authorization": `Bearer ${token}`
             }
         });
+
+        if (!verificarResposta(resposta, encerrarSessao)) return;
 
         const dados = await resposta.json();
 
@@ -92,7 +97,6 @@ useEffect(() => {
                     onClick={() => {
                         setHabSelecionado(habito.id);
                         setPesquisa("");
-                        setDropdownAberto(false);
                     }}
                 >
                     {habito.nome}

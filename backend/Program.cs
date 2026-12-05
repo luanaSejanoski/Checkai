@@ -25,6 +25,16 @@ var jwtSettings = builder.Configuration.GetSection("Jwt");
 builder.Services.AddAuthentication("Bearer")
     .AddJwtBearer(options =>
     {
+
+        options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
+{
+    OnAuthenticationFailed = context =>
+    {
+        Console.WriteLine("ERRO JWT: " + context.Exception.Message);
+        return Task.CompletedTask;
+    }
+};
+
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuerSigningKey = true, //como verificar a assinatura
@@ -32,7 +42,8 @@ builder.Services.AddAuthentication("Bearer")
             ValidateAudience = true, //para quem o token deve ser
             ValidateLifetime = true, //se ainda está dentro da validade
 
-
+            ClockSkew = TimeSpan.Zero,
+            
             IssuerSigningKey = new SymmetricSecurityKey(
               Encoding.UTF8.GetBytes(jwtSettings["Key"]!)
 ),
@@ -40,6 +51,8 @@ builder.Services.AddAuthentication("Bearer")
             ValidIssuer = jwtSettings["Issuer"],
             ValidAudience = jwtSettings["Audience"]
         };
+
+        
 
     });
     

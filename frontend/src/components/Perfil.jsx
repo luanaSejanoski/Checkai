@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import './Perfil.css';
 import { Check, Target, CalendarCheck, ChartNoAxesCombined, UserRound, Mail } from "lucide-react";
+import { verificarResposta } from '../utils/verificarResposta';
 
-function Perfil({ setNomeUsuario }){
+function Perfil({ setNomeUsuario, encerrarSessao }){
 
     const [editando, setEditando] = useState(false);
     const [erros, setErros] = useState({});
@@ -33,6 +34,8 @@ function Perfil({ setNomeUsuario }){
             "Authorization": `Bearer ${token}`
         }
         });
+
+        if (!verificarResposta(resposta, encerrarSessao)) return;
 
         const dados = await resposta.json();
 
@@ -81,6 +84,8 @@ function Perfil({ setNomeUsuario }){
         })
     });
 
+        if (!verificarResposta(resposta, encerrarSessao)) return;
+
         const dados = await resposta.json();
 
         if(resposta.ok){
@@ -110,6 +115,8 @@ function Perfil({ setNomeUsuario }){
             "Authorization": `Bearer ${token}`
         },
     });
+
+    if (!verificarResposta(resposta, encerrarSessao)) return;
 
     if(resposta.ok){
         const dados = await resposta.json();

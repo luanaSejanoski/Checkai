@@ -2,8 +2,9 @@ import { useState, useEffect } from "react"
 import HabitoCard from './HabitoCard'
 import './MeusHabitos.css';
 import { UserRound, ClipboardList, CalendarDays } from "lucide-react";
+import { verificarResposta } from '../utils/verificarResposta';
 
-function MeusHabitos() {
+function MeusHabitos({ encerrarSessao }) {
     const [habitos, setHabitos] = useState([]);
     const [mostrarForm, setMostrarForm] = useState(false);
     const [nome, setNome] = useState("");
@@ -55,7 +56,9 @@ function MeusHabitos() {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${token}`
         }
-     })
+     });
+
+     if (!verificarResposta(resposta, encerrarSessao)) return;
 
         const dados = await resposta.json();
         setHabitos(dados);
@@ -82,6 +85,8 @@ function MeusHabitos() {
             metaDias: Number(metaDias)
         })
      });
+
+     if (!verificarResposta(resposta, encerrarSessao)) return;
 
      const dados = await resposta.json();
 
@@ -110,6 +115,8 @@ function MeusHabitos() {
             "Authorization": `Bearer ${token}`
         }
     });
+
+    if (!verificarResposta(resposta, encerrarSessao)) return;
 
     if(resposta.ok){
         buscarHabitos();
@@ -150,6 +157,7 @@ return (
                         metaDias={habito.metaDias}
                         excluir={ExcluirHabito}
                         buscarHabitos={buscarHabitos}
+                        encerrarSessao={encerrarSessao}
                         modo="gerenciamento"
                     />
                 ))}

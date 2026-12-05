@@ -3,8 +3,9 @@ import HabitoCard from './HabitoCard'
 import { useEffect, useState } from 'react'
 import './Dashboard.css';
 import { ClipboardList, CircleCheck, Flame } from "lucide-react";
+import { verificarResposta } from '../utils/verificarResposta';
 
-function Dashboard({ nomeUsuario }) {
+function Dashboard({ nomeUsuario, encerrarSessao}) {
   useEffect(() => {
 
     async function buscarHabitos() {
@@ -19,6 +20,8 @@ function Dashboard({ nomeUsuario }) {
           "Authorization": `Bearer ${token}`
         }
       })
+
+      if (!verificarResposta(resposta, encerrarSessao)) return;
 
       console.log("Habitos:", resposta.status)
 
@@ -39,6 +42,8 @@ function Dashboard({ nomeUsuario }) {
           "Authorization": `Bearer ${token}`
         }
       })
+
+      if (!verificarResposta(resposta, encerrarSessao)) return;
 
       console.log(resposta.status)
 
@@ -67,6 +72,8 @@ function Dashboard({ nomeUsuario }) {
       }
 
       });
+
+      if (!verificarResposta(resposta, encerrarSessao)) return;
 
       const dados = await resposta.json()
       setMaiorSequencia(dados);
@@ -144,6 +151,7 @@ return (
                         atualizarLogs={atualizarLogs}
                         buscarMaiorSequencia={buscarMaiorSequencia}
                         removerHabito={removerHabDashboard}
+                        encerrarSessao={encerrarSessao}
                         modo="dashboard"
                     />
                 );

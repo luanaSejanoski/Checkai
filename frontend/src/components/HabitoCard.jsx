@@ -1,8 +1,8 @@
-
 import { useState, useEffect } from "react";
 import { CalendarCheck } from "lucide-react";
+import { verificarResposta } from '../utils/verificarResposta';
 
-function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaiorSequencia, metaDias, modo, excluir, buscarHabitos, removerHabito }) {
+function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaiorSequencia, metaDias, modo, excluir, buscarHabitos, removerHabito, encerrarSessao }) {
 
     const [concluidoHoje, setConcluidoHoje] = useState(concluido);
     const [sequenciaAtual, setSequenciaAtual] = useState(0);
@@ -72,6 +72,8 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
             },
         });
 
+        if (!verificarResposta(resposta, encerrarSessao)) return;
+
         const dados = await resposta.json();
         setSequenciaAtual(dados);
         console.log(dados);
@@ -85,9 +87,6 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
 
         const token = localStorage.getItem("token");
 
-        setConcluidoHoje(novoEstado);
-        atualizarLogs(id, novoEstado);
-
         const resposta = await fetch("http://localhost:5259/api/HabitosLog", {
             method: "POST",
             headers: {
@@ -100,6 +99,11 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
             })
         });
 
+        if (!verificarResposta(resposta, encerrarSessao)) return;
+
+        setConcluidoHoje(novoEstado);
+        atualizarLogs(id, novoEstado);
+
         const dados = await resposta.json();
         console.log(dados);
 
@@ -110,7 +114,7 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
 
         const progresso = await buscarProgresso();
 
-        if (progresso.concluido) {
+        if (progresso?.concluido) {
             setTimeout(() => {
                 removerHabito(id);
             }, 3000);
@@ -132,6 +136,8 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
             metaDias: Number(metaDiasEditado)
         })
     });
+
+    if (!verificarResposta(resposta, encerrarSessao)) return;
 
     const dados = await resposta.json();
 
@@ -156,6 +162,8 @@ function HabitoCard({ id, nome, descricao, concluido, atualizarLogs, buscarMaior
                 "Authorization": `Bearer ${token}`
             }
         });
+
+        if (!verificarResposta(resposta, encerrarSessao)) return null;
 
         const dados = await resposta.json();
 
